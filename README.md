@@ -194,4 +194,11 @@ networks:
         - subnet: 10.5.0.0/16
 ```
 ![Скриншот к заданию 7](https://github.com/matcuto/Docker_Part_2/blob/main/img/2026-12-28_12-30-13.png)
-![Скриншот к заданию 7](https://github.com/matcuto/Docker_Part_2/blob/main/img/2026-12-28_12-51-53.png)
+![Скриншот к заданию 7](https://github.com/matcuto/Docker_Part_2/blob/main/img/7.png)
+
+### Задание 8
+
+```
+![Скриншот к заданию 8]([https://github.com/matcuto/Docker_Part_2/blob/main/img/7.png](https://github.com/matcuto/Docker_Part_2/blob/main/img/8.png))
+```
+
