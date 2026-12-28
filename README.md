@@ -194,3 +194,4 @@ networks:
         - subnet: 10.5.0.0/16
 ```
 ![Скриншот к заданию 7](https://github.com/matcuto/Docker_Part_2/blob/main/img/2026-12-28_12-30-13.png)
+!(https://github.com/matcuto/Docker_Part_2/blob/main/img/2026-12-28_12-51-53.png)
