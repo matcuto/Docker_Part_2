@@ -6,7 +6,7 @@
 
 ### Задание 2
 
-version: "3.9"
+'version: "3.9"
 services: {}
 volumes: {}
 networks:
@@ -15,7 +15,7 @@ networks:
     ipam:
       config:
         - subnet: 10.5.0.0/16
-        
+        '
 
 ### Задание 3
 
