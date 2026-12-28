@@ -198,7 +198,7 @@ networks:
 
 ### Задание 8
 
-```
+
 ![Скриншот к заданию 8]([https://github.com/matcuto/Docker_Part_2/blob/main/img/7.png](https://github.com/matcuto/Docker_Part_2/blob/main/img/8.png))
-```
+
 
