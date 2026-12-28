@@ -21,44 +21,176 @@ networks:
 
 ### Задание 3
 
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
 ```
-Поле для вставки кода...
-....
-....
-....
-....
+services:
+  prometheus:
+    image: prom/prometheus:v2.36.2
+    container_name: yakshev_tr-netology-prometheus
+    volumes:
+      - ./prometheus/:/etc/prometheus/
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    ports:
+      - "9090:9090"
+    networks:
+      - yakshev_tr-my-netology-hw
 ```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
 
 ### Задание 4
 
-`Приведите ответ в свободной форме........`
+```
+version: "3.9"
 
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
+services:
+  prometheus:
+    image: prom/prometheus:v2.36.2
+    container_name: yakshev_tr-netology-prometheus
+    volumes:
+      - ./prometheus/:/etc/prometheus/
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    ports:
+      - "9090:9090"
+    networks:
+      - yakshev_tr-my-netology-hw
+
+  pushgateway:
+    image: prom/pushgateway:v1.4.3
+    container_name: yakshev_tr-netology-pushgateway
+    ports:
+      - "9091:9091"
+    networks:
+      - yakshev_tr-my-netology-hw
+
+volumes:
+  prometheus_data:
+
+networks:
+  yakshev_tr-my-netology-hw:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
+```
+
+### Задание 5
 
 ```
-Поле для вставки кода...
-....
-....
-....
-....
+version: "3.9"
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.36.2
+    container_name: yakshev_tr-netology-prometheus
+    volumes:
+      - ./prometheus/:/etc/prometheus/
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    ports:
+      - "9090:9090"
+    networks:
+      - yakshev_tr-my-netology-hw
+
+  pushgateway:
+    image: prom/pushgateway:v1.4.3
+    container_name: yakshev_tr-netology-pushgateway
+    ports:
+      - "9091:9091"
+    networks:
+      - yakshev_tr-my-netology-hw
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: yakshev_tr-netology-grafana
+    ports:
+      - "80:3000"
+    environment:
+      - GF_PATHS_CONFIG=/etc/grafana/custom.ini
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./custom.ini:/etc/grafana/custom.ini:ro
+    networks:
+      - yakshev_tr-my-netology-hw
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  yakshev_tr-my-netology-hw:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
 ```
 
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
+### Задание 6
+
+Настроена поочередность запуска контейнеров: Pushgateway → Prometheus → Grafana. Добавлены режимы перезапуска alwaysдля всех контейнеров. Все контейнеры используют сетьLugininaV-my-netology-hw. Сценарий запущен в detached-режиме с помощью docker compose up -d.
+
+### Задание 7
+
+```
+version: "3.9"
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.36.2
+    container_name: yakshev_tr-netology-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/:/etc/prometheus/
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    ports:
+      - "9090:9090"
+    networks:
+      - yakshev_tr-my-netology-hw
+
+  pushgateway:
+    image: prom/pushgateway:v1.4.3
+    container_name: yakshev_tr-netology-pushgateway
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    ports:
+      - "9091:9091"
+    networks:
+      - yakshev_tr-my-netology-hw
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: yakshev_tr-netology-grafana
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    ports:
+      - "80:3000"
+    environment:
+      - GF_PATHS_CONFIG=/etc/grafana/custom.ini
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./custom.ini:/etc/grafana/custom.ini:ro
+    networks:
+      - yakshev_tr-my-netology-hw
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  yakshev_tr-my-netology-hw:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
+```
+
